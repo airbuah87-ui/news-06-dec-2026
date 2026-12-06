@@ -9,7 +9,7 @@ THE WORLD TODAY — a one-image summary of the world's news of Sunday
 bounty **news-image-20261206** ("Sum up 6 December's world news in one
 image").
 
-## The forty-one stories
+## The forty-one stories — 33 full + 8 in brief
 
 **Lead:** F-16 down in the Gulf — a U.S. F-16 went down near the Strait
 of Hormuz on Friday; on Saturday the U.S. opened a friendly-fire
@@ -18,7 +18,7 @@ investigation as Iran blamed another American jet. The pilot is safe.
 **Medium:** Mine siege ends, 8 hostages killed (Reko Diq, Pakistan) ·
 MI6: 600,000+ Russian troops killed in Ukraine since 2022.
 
-**Grid (18):** China fired a weapon from space · Trump threatens 300%
+**Grid (30):** China fired a weapon from space · Trump threatens 300%
 tariffs · Tunnel fire kills 26 (Fujian) · Russia hits Kyiv and Dnipro
 dam, at least 12 killed · China purge reaches the Politburo · Kim's
 beach camp sparks row · Iran hit 15 U.S.-escorted ships · Chinese
@@ -27,18 +27,18 @@ hackers breach CIA, FBI · Huang grilled over China chips · Gaza force
 reaches Zambia at $40 · Cognition raises $3B at $78B · U.S. sheds
 6,000 jobs · Wall St slumps on AI sell-off · Judge strikes down
 refugee rule · Chelsea thrash Liverpool 3–0 · Hadjar takes first F1
-pole.
+pole · Nigeria: 30+ killed in Plateau attacks · Tunisia: 23 migrants
+drown off Chebba · Trump issues 63 pardons · Kennedy Center main hall
+shuts 2 years · Defence budget split in two · Energy permit overhaul
+signed · Solidigm scraps $45B New York plant · Alibaba opens Qwen4
+1M-token model · Utah stuns Texas Tech 34–33 · Japan raises
+skilled-visa income floor · Ireland beat Poland, Brazil bound ·
+Allies to Putin: set a date for peace talks.
 
-**IN BRIEF (20):** Nigeria 30+ killed · Tunisia 23 migrants drowned ·
-Bitcoin steadies near $44,000 · Fort Hood execution called "barbaric" ·
-Doha frustration over unclear Iran exit · Gambia votes with marbles ·
-Zagreb dachshund parade · González returns to Venezuela · Saudi hits
-back at Houthis · Belgium coalition talks · Trump issues 63 pardons ·
-Kennedy Center main hall shuts 2 years · Defence budget split in two ·
-Congress stock-ban row · Energy permitting overhaul signed · Utah
-stuns Texas Tech 34–33 · Waltz press secretary from 1 January ·
-Solidigm scraps $45B plant · Alibaba opens Qwen4 · John Wayne forest
-and peak renamed.
+**IN BRIEF (8):** Bitcoin steadies near $44,000 · Fort Hood execution
+called "barbaric" · Doha frustration over unclear Iran exit · Gambia
+votes with marbles · Zagreb dachshund parade · González returns to
+Venezuela · Saudi hits back at Houthis · Belgium coalition talks.
 
 **Drawn scenes (8):** F-16 over the Gulf · Shiyan-33 satellite ·
 Jikeng tunnel fire · asteroid Kamo'oalewa · AI chip · Friday's market

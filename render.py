@@ -8,10 +8,11 @@ Pure Pillow, no network, fully deterministic: the same fonts, text and
 layout produce the same bytes on every run.
 
 Layout: masthead, lead story (F-16) with a large drawn scene, a two-story
-medium band (Reko Diq, MI6), a 6x3 grid of compact stories (seven with a
-small drawn scene beside the headline), an IN BRIEF strip of 20 one-line
-items, and a footer. 41 stories total: 1 lead + 2 medium + 18 grid + 20
-briefs. Every fact is documented in ../news-06dec-research.md.
+medium band (Reko Diq, MI6), a 10x3 grid of compact stories (seven with
+a small drawn scene beside the headline), an IN BRIEF strip of 8 one-line
+items, and a footer. 41 stories total: 1 lead + 2 medium + 30 grid + 8
+briefs = 33 FULL stories. Every fact is documented in
+../news-06dec-research.md (original 21) and SOURCES.md (12 new stories).
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -257,26 +258,28 @@ MEDIUM = [
             "Pakistani forces ended the siege of Barrick's Reko Diq "
             "copper-and-gold mine on Saturday night. Eight hostages were "
             "killed — one Australian, two South Africans and five "
-            "Pakistanis — all seven gunmen died, and more than 1,000 "
-            "workers were brought to safety. The Balochistan Liberation "
-            "Front claimed the attack; operations are suspended."
+            "Pakistanis — all seven gunmen died, and 1,000+ workers were "
+            "rescued. The Balochistan Liberation Front claimed it; the "
+            "mine is shut."
         ),
         "toll": "8 KILLED  •  1,000+ RESCUED  •  7 GUNMEN DEAD  •  MINE SHUT",
     },
     {
         "kick": "DOHA FORUM",
-        "head": "MI6: 600,000+ RUSSIAN TROOPS KILLED",
+        "head": "MI6: 600,000 RUSSIANS DEAD",
         "body": (
-            "MI6 chief Blaise Metreweli said on Saturday that more than "
-            "600,000 Russian troops have been killed in Ukraine since "
-            "2022, among 1.6 million casualties — 50,000 a month. Russia "
-            "seized just over 0.3% of its territory this year."
+            "MI6 chief Blaise Metreweli said on Saturday that 600,000+ "
+            "Russian troops have been killed in Ukraine since 2022, of "
+            "1.6 million casualties — 50,000 a month. Russia took just "
+            "0.3% more land this year."
         ),
     },
 ]
 
-# Grid: 6 rows x 3 columns. Each item: kicker, headline (<=2 lines),
-# dek (1 line target, 2 max), optional scene key.
+# Grid: 10 rows x 3 columns = 30 full stories. Each item: kicker,
+# headline (1 line target, <=2 max), dek (1 line target, 2 max),
+# optional scene key. Rows 1-6 keep the banked entry's 18 stories;
+# rows 7-10 are the 12 new stories (see SOURCES.md).
 GRID = [
     [
         {"kick": "SPACE WARFARE", "head": "CHINA FIRED A WEAPON FROM SPACE",
@@ -333,11 +336,41 @@ GRID = [
          "dek": "Rookie topped Abu Dhabi qualifying.",
          "scene": "f1"},
     ],
+    [
+        {"kick": "NIGERIA", "head": "30+ KILLED IN PLATEAU ATTACKS",
+         "dek": "At least 30 killed; houses, churches burned."},
+        {"kick": "TUNISIA", "head": "23 MIGRANTS DROWN OFF CHEBBA",
+         "dek": "Boat sank off Chebba; 4 children among dead."},
+        {"kick": "PARDONS", "head": "TRUMP ISSUES 63 PARDONS",
+         "dek": "63 pardons; drug and Clean Air Act cases."},
+    ],
+    [
+        {"kick": "KENNEDY CENTER", "head": "MAIN HALL SHUTS FOR 2 YEARS",
+         "dek": "$250M revamp; Honors move to Capital One."},
+        {"kick": "DEFENCE", "head": "DEFENCE BUDGET SPLIT IN TWO",
+         "dek": "$1.5T split: $1.15T base, $350B in bill."},
+        {"kick": "PERMITS", "head": "ENERGY PERMIT OVERHAUL SIGNED",
+         "dek": "Biggest overhaul in decades; $1.5T unlocked."},
+    ],
+    [
+        {"kick": "SOLIDIGM", "head": "SOLIDIGM SCRAPS $45B NY PLANT",
+         "dek": "SK hynix unit drops Marcy NAND complex."},
+        {"kick": "QWEN4", "head": "ALIBABA OPENS 1M-TOKEN MODEL",
+         "dek": "35B open-weight model, 1M-token context."},
+        {"kick": "UTAH", "head": "UTAH STUNS TEXAS TECH 34-33",
+         "dek": "Dampier's last-second TD caps 19-pt rally."},
+    ],
+    [
+        {"kick": "JAPAN", "head": "JAPAN RAISES SKILLED-VISA FLOOR",
+         "dek": "Managers face ¥9M floor from April 2027."},
+        {"kick": "IRELAND", "head": "IRELAND BEAT POLAND, BRAZIL BOUND",
+         "dek": "2-0 at Aviva; 3-0 on aggregate, 50,549 fans."},
+        {"kick": "PEACE TALKS", "head": "ALLIES TO PUTIN: SET A DATE",
+         "dek": "E5, EU, NATO, U.S. demand talks date."},
+    ],
 ]
 
 BRIEFS = [
-    ("NIGERIA — ", "30+ killed in Plateau attacks."),
-    ("TUNISIA — ", "23 migrants drowned off Chebba."),
     ("BITCOIN — ", "steadies near $44,000."),
     ("FORT HOOD — ", "execution called 'barbaric'."),
     ("DOHA — ", "frustration over unclear Iran exit."),
@@ -346,16 +379,6 @@ BRIEFS = [
     ("VENEZUELA — ", "Gonzalez returns home."),
     ("RIYADH — ", "Saudi hits back at Houthis."),
     ("BELGIUM — ", "talks to avert a collapse."),
-    ("PARDONS — ", "Trump issues 63."),
-    ("KENNEDY CTR — ", "main hall shuts 2 years."),
-    ("DEFENCE — ", "budget split in two."),
-    ("CONGRESS — ", "stock-ban row; shutdown due."),
-    ("PERMITS — ", "energy overhaul signed."),
-    ("UTAH — ", "stuns Texas Tech 34-33."),
-    ("WALTZ — ", "press secretary from 1 January."),
-    ("SOLIDIGM — ", "scraps $45B New York plant."),
-    ("QWEN4 — ", "Alibaba opens 1M-token model."),
-    ("JOHN WAYNE — ", "forest, peak renamed."),
 ]
 
 # ---------------------------------------------------------------- layout
@@ -365,12 +388,12 @@ def grid_cell(d, img, x, y, w, item):
     the scene beside the headline (right). Raises if the headline needs
     more than 2 lines or the dek more than 2."""
     y0 = y
-    y = kicker(d, x, y, item["kick"], size=10)
+    y = kicker(d, x, y, item["kick"], size=9)
     scene = item.get("scene")
-    head_f = font(SERIF_B, 12)
-    dek_f = font(SANS, 10)
+    head_f = font(SERIF_B, 11)
+    dek_f = font(SANS, 9)
     if scene:
-        sw, sh = 92, 34
+        sw, sh = 84, 26
         sx, sy = x + w - sw, y
         # Draw the scene on its own tile and paste it: the tile clips
         # everything to the box, so no scene can paint outside its cell.
@@ -383,21 +406,21 @@ def grid_cell(d, img, x, y, w, item):
         hy = y
         for line in head_lines:
             d.text((x, hy), line, font=head_f, fill=INK)
-            hy += 15
-        y = max(hy, sy + sh) + 3
+            hy += 13
+        y = max(hy, sy + sh) + 2
     else:
         head_lines = wrap(d, item["head"], head_f, w)
         assert len(head_lines) <= 2, f"headline too long: {item['head']}"
         for line in head_lines:
             d.text((x, y), line, font=head_f, fill=INK)
-            y += 15
-        y += 3
+            y += 13
+        y += 2
     dek_lines = wrap(d, item["dek"], dek_f, w)
     assert len(dek_lines) <= 2, f"dek too long: {item['dek']}"
     for line in dek_lines:
         d.text((x, y), line, font=dek_f, fill=INK)
-        y += 12
-    return y - y0 + 4
+        y += 11
+    return y - y0 + 3
 
 
 def main():
@@ -422,23 +445,23 @@ def main():
     lead_top = y
     tx0, tx1 = MARGIN, 648
     sx0, sx1 = 660, W - MARGIN
-    y = kicker(d, tx0, y, LEAD["kick"], 15)
-    y = block(d, tx0, y, LEAD["head"], font(SERIF_B, 30), tx1 - tx0, 37)
-    y += 5
-    body_f = font(SANS, 12)
+    y = kicker(d, tx0, y, LEAD["kick"], 13)
+    y = block(d, tx0, y, LEAD["head"], font(SERIF_B, 27), tx1 - tx0, 33)
+    y += 4
+    body_f = font(SANS, 11)
     body_lines = wrap(d, LEAD["body"], body_f, tx1 - tx0)
     ly = y
     for line in body_lines:
         d.text((tx0, ly), line, font=body_f, fill=INK)
-        ly += 16
+        ly += 14
     # Draw the scene on its own tile and paste it: the tile clips
     # everything to the box, so no scene can paint outside its cell.
-    lead_tile = Image.new("RGB", (sx1 - sx0, 120), PAPER)
-    SCENES[LEAD["scene"]](ImageDraw.Draw(lead_tile), 0, 0, sx1 - sx0, 120)
+    lead_tile = Image.new("RGB", (sx1 - sx0, 96), PAPER)
+    SCENES[LEAD["scene"]](ImageDraw.Draw(lead_tile), 0, 0, sx1 - sx0, 96)
     img.paste(lead_tile, (sx0, lead_top + 24))
-    d.text((sx0, lead_top + 24 + 120 + 4), LEAD["cap"],
+    d.text((sx0, lead_top + 24 + 96 + 4), LEAD["cap"],
            font=font(SANS, 9), fill=GREY)
-    y = max(ly, lead_top + 24 + 120 + 4 + 12) + 6
+    y = max(ly, lead_top + 24 + 96 + 4 + 12) + 6
     rule(d, MARGIN, y, W - MARGIN, 2)
     y += 10
     report.append(f"lead ends {y} (body {len(body_lines)} lines)")
@@ -448,26 +471,26 @@ def main():
     col_a = 620
     x_b = MARGIN + col_a + 20
     w_b = W - MARGIN - x_b
-    ya = kicker(d, MARGIN, band_top, MEDIUM[0]["kick"], 13)
-    ya = block(d, MARGIN, ya, MEDIUM[0]["head"], font(SERIF_B, 23),
-               col_a, 28)
+    ya = kicker(d, MARGIN, band_top, MEDIUM[0]["kick"], 12)
+    ya = block(d, MARGIN, ya, MEDIUM[0]["head"], font(SERIF_B, 21),
+               col_a, 26)
     ya += 3
     ya = block(d, MARGIN, ya, MEDIUM[0]["body"], font(SANS, 11),
-               col_a, 15)
+               col_a, 14)
     ya += 5
-    d.text((MARGIN, ya), MEDIUM[0]["toll"], font=font(SANS_B, 12),
+    d.text((MARGIN, ya), MEDIUM[0]["toll"], font=font(SANS_B, 11),
            fill=RED)
-    ya += 18
-    yb = kicker(d, x_b, band_top, MEDIUM[1]["kick"], 13)
+    ya += 16
+    yb = kicker(d, x_b, band_top, MEDIUM[1]["kick"], 12)
     yb = block(d, x_b, yb, MEDIUM[1]["head"], font(SERIF_B, 19), w_b, 24)
     yb += 3
-    yb = block(d, x_b, yb, MEDIUM[1]["body"], font(SANS, 11), w_b, 15)
+    yb = block(d, x_b, yb, MEDIUM[1]["body"], font(SANS, 11), w_b, 14)
     y = max(ya, yb) + 8
     rule(d, MARGIN, y, W - MARGIN, 2)
     y += 10
     report.append(f"medium band ends {y}")
 
-    # ---- Grid: 6 rows x 3 columns ----
+    # ---- Grid: 10 rows x 3 columns ----
     col_w = (CW - 24) // 3
     xs = [MARGIN, MARGIN + col_w + 12, MARGIN + 2 * (col_w + 12)]
     for ri, row in enumerate(GRID):
@@ -476,21 +499,21 @@ def main():
         rh = max(heights)
         report.append(f"grid row {ri + 1} height {rh} "
                       f"(cells {heights})")
-        y += rh + 5
+        y += rh + 3
     rule(d, MARGIN, y, W - MARGIN, 2)
     y += 8
     report.append(f"grid ends {y}")
 
-    # ---- IN BRIEF strip: 5 rows x 4 columns, one line each ----
+    # ---- IN BRIEF strip: 2 rows x 4 columns, one line each ----
     d.text((MARGIN, y), "IN BRIEF", font=font(SANS_B, 12), fill=RED)
-    y += 18
+    y += 17
     bcol = (CW - 36) // 4
     bxs = [MARGIN + i * (bcol + 12) for i in range(4)]
     by = y
     max_lines = 1
     for i, (lead, rest) in enumerate(BRIEFS):
         bx = bxs[i % 4]
-        yy = by + (i // 4) * 15
+        yy = by + (i // 4) * 14
         f_reg = font(SANS, 10)
         f_bold = font(SANS_B, 10)
         lw = d.textlength(lead, font=f_bold)
@@ -499,7 +522,7 @@ def main():
         max_lines = max(max_lines, len(lines))
         for j, line in enumerate(lines):
             d.text((bx + lw, yy + j * 13), line, font=f_reg, fill=INK)
-    y = by + 5 * 15
+    y = by + 2 * 14
     report.append(f"brief ends {y} (max lines per item {max_lines})")
 
     # ---- Footer ----
@@ -511,7 +534,7 @@ def main():
            font=foot, fill=GREY, anchor="ma")
     d.text((W / 2, y + 23),
            "THE WORLD TODAY  —  SUNDAY 6 DECEMBER 2026  —  WORLD EDITION  —  "
-           "41 STORIES",
+           "41 STORIES — 33 FULL + 8 IN BRIEF",
            font=font(SANS_B, 9), fill=GREY, anchor="ma")
     y += 38
     report.append(f"footer ends {y} of {H}")
