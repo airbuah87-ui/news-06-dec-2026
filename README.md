@@ -9,31 +9,45 @@ THE WORLD TODAY — a one-image summary of the world's news of Sunday
 bounty **news-image-20261206** ("Sum up 6 December's world news in one
 image").
 
-## The seven stories
+## The forty-one stories
 
-1. **F-16 down in the Gulf** — a U.S. F-16 went down near the Strait of
-   Hormuz on Friday; on Saturday the U.S. opened a friendly-fire
-   investigation as Iran blamed another American jet. The pilot is safe.
-2. **Mine siege ends: 8 hostages killed** — Pakistani forces ended the
-   siege of Barrick's Reko Diq mine; eight hostages were killed, all
-   seven gunmen died, and more than 1,000 workers were rescued.
-3. **MI6: 600,000+ Russian troops killed** — MI6 chief Blaise Metreweli
-   said on Saturday that more than 600,000 Russian troops have been
-   killed in Ukraine since 2022, among 1.6 million casualties.
-4. **China fired a weapon from space** — China fired a projectile from
-   its Shiyan-33 satellite at an Earth-launched missile in late October,
-   Reuters reported; a top U.S. admiral called the test "brazen".
-5. **Trump threatens 300% tariffs** — foreign firms selling into America
-   without building there could face tariffs of "100%, 200%, or 300%",
-   President Trump told the Reagan National Defense Forum.
-6. **Waltz to the podium** — President Trump named U.N. Ambassador Mike
-   Waltz, the former national security adviser, as his next White House
-   press secretary, starting 1 January.
-7. **Tunnel fire kills 26** — a truck fire in the Jikeng tunnel in
-   Fujian, China, trapped a bus behind it on Friday night; 26 people
-   died.
+**Lead:** F-16 down in the Gulf — a U.S. F-16 went down near the Strait
+of Hormuz on Friday; on Saturday the U.S. opened a friendly-fire
+investigation as Iran blamed another American jet. The pilot is safe.
 
-Sources: CNN, Reuters, AP, The Wall Street Journal, The Times, CCTV, ISW.
+**Medium:** Mine siege ends, 8 hostages killed (Reko Diq, Pakistan) ·
+MI6: 600,000+ Russian troops killed in Ukraine since 2022.
+
+**Grid (18):** China fired a weapon from space · Trump threatens 300%
+tariffs · Tunnel fire kills 26 (Fujian) · Russia hits Kyiv and Dnipro
+dam, at least 12 killed · China purge reaches the Politburo · Kim's
+beach camp sparks row · Iran hit 15 U.S.-escorted ships · Chinese
+hackers breach CIA, FBI · Huang grilled over China chips · Gaza force
+"within a month" · Tianwen-2 samples asteroid Kamo'oalewa · HIV drug
+reaches Zambia at $40 · Cognition raises $3B at $78B · U.S. sheds
+6,000 jobs · Wall St slumps on AI sell-off · Judge strikes down
+refugee rule · Chelsea thrash Liverpool 3–0 · Hadjar takes first F1
+pole.
+
+**IN BRIEF (20):** Nigeria 30+ killed · Tunisia 23 migrants drowned ·
+Bitcoin steadies near $44,000 · Fort Hood execution called "barbaric" ·
+Doha frustration over unclear Iran exit · Gambia votes with marbles ·
+Zagreb dachshund parade · González returns to Venezuela · Saudi hits
+back at Houthis · Belgium coalition talks · Trump issues 63 pardons ·
+Kennedy Center main hall shuts 2 years · Defence budget split in two ·
+Congress stock-ban row · Energy permitting overhaul signed · Utah
+stuns Texas Tech 34–33 · Waltz press secretary from 1 January ·
+Solidigm scraps $45B plant · Alibaba opens Qwen4 · John Wayne forest
+and peak renamed.
+
+**Drawn scenes (8):** F-16 over the Gulf · Shiyan-33 satellite ·
+Jikeng tunnel fire · asteroid Kamo'oalewa · AI chip · Friday's market
+sell-off · Stamford Bridge pitch · Abu Dhabi GP car. All scenes are
+simple Pillow illustrations, not photographs.
+
+Sources: CNN, Reuters, AP, The Wall Street Journal, The Times, CCTV,
+ISW, USA Today, The Guardian, and the outlets documented in
+`news-06dec-research.md` (kept outside this repo).
 
 ## How it is made
 
